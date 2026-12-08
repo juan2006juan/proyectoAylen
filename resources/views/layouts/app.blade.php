@@ -7,22 +7,27 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Gestión de Productos') }} - @yield('title', 'Inicio')</title>
+    
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Scripts y Estilos Vite -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Scripts y Estilos Vite (Desactivado por problema de bloqueo HTTP/HTTPS) -->
+    {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
+    
     @stack('styles')
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
     </style>
+    
+    <!-- CDN de Bootstrap e Iconos -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- CDN de DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 </head>
 
 <body class="bg-light d-flex flex-column min-vh-100" data-authenticated="{{ auth()->check() ? 'true' : 'false' }}">
@@ -219,6 +224,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- CDN de Bootstrap, jQuery y DataTables JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     @stack('scripts')
 </body>
