@@ -9,7 +9,11 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
+        "ext-zip": "*",
+        "ext-gd": "*",
+        "ext-exif": "*",
+        "ext-sodium": "*",
         "bacon/bacon-qr-code": "^3.1",
         "intervention/image": "^4.4",
         "james-heinrich/getid3": "^1.9",
@@ -86,6 +90,9 @@
         }
     },
     "config": {
+        "platform": {
+            "php": "8.4.0"
+        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,

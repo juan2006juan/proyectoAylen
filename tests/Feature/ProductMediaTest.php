@@ -63,7 +63,7 @@ describe('subida', function () {
 
         $this->actingAs($admin)
             ->post(route('products.media.store', $product), [
-                'media' => [mediaPhoto('Mi Foto.JPG', 3000, 2000), mediaPhoto('segunda.png', 400, 400)],
+                'media' => [mediaPhoto('Mi Foto.JPG', 1601, 100), mediaPhoto('segunda.png', 400, 400)],
             ])
             ->assertRedirect(route('products.show', $product))
             ->assertSessionHas('success', '2 archivos agregados.');
