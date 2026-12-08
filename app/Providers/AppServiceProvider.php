@@ -12,6 +12,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL; // <-- AQUÍ VA
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -30,6 +31,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Forzar HTTPS en producción o local para evitar bloqueos de Mixed Content
+        if (config('app.env') === 'production' || config('app.env') === 'local') {
+            URL::forceScheme('https');
+        }
+
         // Iniciar sesión demuestra la identidad: se reinicia el contador de confirmaciones de contraseña.
         Event::listen(Login::class, fn (Login $event) => RateLimiter::clear(ConfirmPassword::key($event->user)));
 
